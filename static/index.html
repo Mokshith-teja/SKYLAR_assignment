@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skylark Drones — Monday.com Business Intelligence Agent</title>
+    <meta name="description" content="Executive-grade AI Business Intelligence Agent integrating dynamically with Monday.com boards for Skylark Drones leadership.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Marked for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="logo-icon">🦅</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">SKYLARK</span>
+                    <span class="brand-badge">BI AGENT</span>
+                </div>
+            </div>
+
+            <div class="connection-pill" id="sidebar-connection-status">
+                <span class="pulse-dot"></span>
+                <span class="conn-text" id="conn-status-text">Monday.com Synced</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="tab-copilot" id="nav-copilot">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-label">Executive Copilot</span>
+                </button>
+                <button class="nav-item" data-tab="tab-explorer" id="nav-explorer">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">BI Board Explorer</span>
+                </button>
+                <button class="nav-item" data-tab="tab-leadership" id="nav-leadership">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Leadership Studio</span>
+                    <span class="nav-tag">1-Click</span>
+                </button>
+                <button class="nav-item" data-tab="tab-connection" id="nav-connection">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Monday.com & Health</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="data-health-mini">
+                    <div class="health-label">
+                        <span>Data Resilience</span>
+                        <span id="mini-health-pct">92%</span>
+                    </div>
+                    <div class="health-bar-bg">
+                        <div class="health-bar-fill" id="mini-health-bar" style="width: 92%;"></div>
+                    </div>
+                </div>
+                <div class="version-label">v2.0 • Executive AI Suite</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="header-title" id="page-title">Executive AI Copilot</h1>
+                    <p class="header-subtitle" id="page-subtitle">Founder-level commercial & operational intelligence across Monday.com boards</p>
+                </div>
+                <div class="header-right">
+                    <div class="kpi-mini-card">
+                        <span class="kpi-mini-label">Pipeline</span>
+                        <span class="kpi-mini-val" id="top-kpi-pipeline">₹230.5 Cr</span>
+                    </div>
+                    <div class="kpi-mini-card">
+                        <span class="kpi-mini-label">Realized Won</span>
+                        <span class="kpi-mini-val success" id="top-kpi-won">₹69.4 Cr</span>
+                    </div>
+                    <div class="kpi-mini-card">
+                        <span class="kpi-mini-label">AR Outstanding</span>
+                        <span class="kpi-mini-val alert" id="top-kpi-ar">₹3.8 Cr</span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-quick-briefing">
+                        <span>⚡ Executive Brief</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB 1: Executive Copilot (AI Chat) -->
+            <section class="tab-content active" id="tab-copilot">
+                <div class="copilot-layout">
+                    <!-- Quick Prompt Bar -->
+                    <div class="quick-prompts-container">
+                        <span class="quick-prompt-label">Executive Inquiries:</span>
+                        <div class="quick-prompts-scroll">
+                            <button class="prompt-chip" data-prompt="How's our pipeline looking for energy sector this quarter?">
+                                <span>⚡ Energy Pipeline</span>
+                            </button>
+                            <button class="prompt-chip" data-prompt="What are our high-risk accounts receivable and stuck work orders?">
+                                <span>🚨 AR & Stuck Orders</span>
+                            </button>
+                            <button class="prompt-chip" data-prompt="Compare our closed won deals against executed work orders.">
+                                <span>🔄 Sales vs Execution</span>
+                            </button>
+                            <button class="prompt-chip" data-prompt="Who are our top performing BD reps and what are their win rates?">
+                                <span>🏆 BD Rep Performance</span>
+                            </button>
+                            <button class="prompt-chip" data-prompt="Simulate impact if our overall win rate increases by 15%.">
+                                <span>🔮 What-If Simulation</span>
+                            </button>
+                            <button class="prompt-chip" data-prompt="Prepare a leadership update for this quarter.">
+                                <span>📋 Founder Briefing</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Timeline -->
+                    <div class="chat-timeline" id="chat-timeline">
+                        <!-- Welcome Assistant Message -->
+                        <div class="message message-assistant">
+                            <div class="avatar">🦅</div>
+                            <div class="message-body">
+                                <div class="message-header">
+                                    <span class="sender-name">Skylark Executive AI</span>
+                                    <span class="message-time">Just now</span>
+                                    <span class="badge badge-graphql">Dynamic Monday.com v2</span>
+                                </div>
+                                <div class="message-content">
+                                    <p>Welcome, Founder. I am your <strong>Monday.com Business Intelligence Agent</strong>. I actively analyze data across your <strong>Deals Funnel</strong> and <strong>Work Order Tracker</strong> boards to deliver strategic clarity, financial risk mitigation, and commercial forecasting.</p>
+                                    <p>Try clicking one of the executive prompts above or ask any strategic question about pipeline, sector growth, cashflow realization, or operational delivery.</p>
+                                </div>
+                                <div class="follow-up-box">
+                                    <span class="follow-up-title">Recommended Starter Questions:</span>
+                                    <div class="follow-up-chips">
+                                        <button class="chip" onclick="executePrompt('How is our pipeline looking for energy sector this quarter?')">How is energy sector pipeline looking?</button>
+                                        <button class="chip" onclick="executePrompt('What are our top accounts receivable risks?')">What are our top AR risks?</button>
+                                        <button class="chip" onclick="executePrompt('Prepare a leadership update for this quarter.')">Generate 1-Click Founder Update</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Bar -->
+                    <div class="chat-input-wrapper">
+                        <form id="chat-form" class="chat-input-form">
+                            <textarea id="user-input" placeholder="Ask any founder-level query (e.g. 'How is energy sector performing?' or 'Show stuck work orders and AR risks')..." rows="1"></textarea>
+                            <button type="submit" id="btn-send-chat" class="btn-send">
+                                <span>Send</span>
+                                <span class="send-icon">➔</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: BI Board Explorer -->
+            <section class="tab-content" id="tab-explorer">
+                <div class="explorer-layout">
+                    <!-- KPI Metric Grid -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card glass-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">Total Pipeline</span>
+                                <span class="kpi-icon">📈</span>
+                            </div>
+                            <div class="kpi-val" id="exp-total-pipeline">₹230.55 Cr</div>
+                            <div class="kpi-sub"><span class="highlight">346 Deals</span> across 12 Sectors</div>
+                        </div>
+                        <div class="kpi-card glass-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">Weighted Forecast</span>
+                                <span class="kpi-icon">🎯</span>
+                            </div>
+                            <div class="kpi-val" id="exp-weighted-pipeline">₹110.24 Cr</div>
+                            <div class="kpi-sub">Probability-weighted revenue</div>
+                        </div>
+                        <div class="kpi-card glass-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">Realized Won Revenue</span>
+                                <span class="kpi-icon">🏆</span>
+                            </div>
+                            <div class="kpi-val text-success" id="exp-won-revenue">₹69.41 Cr</div>
+                            <div class="kpi-sub"><span class="highlight" id="exp-win-rate">56.5%</span> Closed-Won Win Rate</div>
+                        </div>
+                        <div class="kpi-card glass-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">Executed Contract Value</span>
+                                <span class="kpi-icon">⚡</span>
+                            </div>
+                            <div class="kpi-val" id="exp-contract-value">₹24.85 Cr</div>
+                            <div class="kpi-sub"><span id="exp-total-wo">176</span> Work Orders Tracked</div>
+                        </div>
+                        <div class="kpi-card glass-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">Unbilled Backlog</span>
+                                <span class="kpi-icon">⏳</span>
+                            </div>
+                            <div class="kpi-val text-warning" id="exp-unbilled-backlog">₹5.12 Cr</div>
+                            <div class="kpi-sub">Ready for milestone invoicing</div>
+                        </div>
+                        <div class="kpi-card glass-card">
+                            <div class="kpi-top">
+                                <span class="kpi-title">AR Exposure</span>
+                                <span class="kpi-icon">🚨</span>
+                            </div>
+                            <div class="kpi-val text-danger" id="exp-ar-exposure">₹3.82 Cr</div>
+                            <div class="kpi-sub">Outstanding across clients</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <div class="chart-card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Pipeline Stage Waterfall (₹ Cr)</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-waterfall"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Sector Commercial vs Realized Billed</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-sectors"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sector & AR Drilldown -->
+                    <div class="tables-row">
+                        <div class="table-card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Sectoral Commercial & Operational Scorecard</h3>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table" id="table-sectors">
+                                    <thead>
+                                        <tr>
+                                            <th>Sector</th>
+                                            <th>Pipeline (₹ Cr)</th>
+                                            <th>Win Rate</th>
+                                            <th>Work Orders</th>
+                                            <th>Billed (₹ Cr)</th>
+                                            <th>AR (₹ Cr)</th>
+                                            <th>Ops Completion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-sectors">
+                                        <!-- Injected via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="table-card glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Top Accounts Receivable Watchlist</h3>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table" id="table-ar">
+                                    <thead>
+                                        <tr>
+                                            <th>Client</th>
+                                            <th>Project</th>
+                                            <th>Sector</th>
+                                            <th>AR Amount</th>
+                                            <th>Status</th>
+                                            <th>KAM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-ar">
+                                        <!-- Injected via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Leadership Studio -->
+            <section class="tab-content" id="tab-leadership">
+                <div class="leadership-layout">
+                    <div class="leadership-toolbar glass-card">
+                        <div class="toolbar-left">
+                            <h2>Executive Leadership Studio</h2>
+                            <p>Generate automated, publication-ready board updates, QBR outlines, and risk pulses.</p>
+                        </div>
+                        <div class="toolbar-right">
+                            <select id="select-report-period" class="select-input">
+                                <option value="Current Quarter (Q3-Q4)">Current Quarter (Q3-Q4)</option>
+                                <option value="Monthly Operating Review">Monthly Operating Review</option>
+                                <option value="Annual Business Review (YTD)">Annual Business Review (YTD)</option>
+                            </select>
+                            <button class="btn btn-secondary" id="btn-generate-qbr">
+                                <span>📊 QBR Slides Outline</span>
+                            </button>
+                            <button class="btn btn-primary" id="btn-generate-founder-report">
+                                <span>⚡ Generate Founder Update</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-container glass-card" id="report-view-container">
+                        <div class="report-header-actions">
+                            <span class="report-status-badge">🟢 Live Monday.com Synthesized</span>
+                            <div class="actions-group">
+                                <button class="btn-action" id="btn-copy-markdown">📋 Copy Markdown</button>
+                                <button class="btn-action" id="btn-print-report">🖨️ Print / PDF</button>
+                            </div>
+                        </div>
+                        <div class="report-rendered-content" id="leadership-rendered-content">
+                            <!-- Injected Markdown -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Monday.com Connection & Health -->
+            <section class="tab-content" id="tab-connection">
+                <div class="connection-layout">
+                    <!-- Connection Configuration Card -->
+                    <div class="config-card glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Monday.com GraphQL API Configuration</h3>
+                            <span class="badge" id="conn-card-badge">Virtual GraphQL Engine Active</span>
+                        </div>
+                        <p class="card-desc">Connect directly to your live Monday.com workspace via API v2 token or utilize the pre-synchronized Skylark Drones virtual dataset.</p>
+                        
+                        <form id="monday-config-form" class="config-form">
+                            <div class="form-group">
+                                <label for="monday-token">Monday.com API v2 Token (Bearer)</label>
+                                <input type="password" id="monday-token" placeholder="Enter Monday.com Personal API Token or leave empty for virtual engine..." value="">
+                                <small class="form-hint">Obtain from Monday.com Avatar > Developers > My Access Tokens</small>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="deals-board-id">Deals Funnel Board ID</label>
+                                    <input type="text" id="deals-board-id" placeholder="e.g. 1827463920" value="boards_deals_skylark">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wo-board-id">Work Order Tracker Board ID</label>
+                                    <input type="text" id="wo-board-id" placeholder="e.g. 9482716382" value="boards_wo_skylark">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="btn-test-conn" class="btn btn-secondary">🔍 Test Connection</button>
+                                <button type="submit" class="btn btn-primary">💾 Save & Sync Boards</button>
+                            </div>
+                        </form>
+
+                        <div class="conn-test-result" id="conn-test-box" style="display: none;">
+                            <div class="test-header">Connection Diagnostic:</div>
+                            <pre class="test-log" id="conn-test-log"></pre>
+                        </div>
+                    </div>
+
+                    <!-- Data Quality & Resilience Scorecard -->
+                    <div class="audit-card glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Data Resilience & Health Scorecard</h3>
+                        </div>
+                        <div class="health-meter-container">
+                            <div class="health-gauge">
+                                <span class="gauge-value" id="audit-score-val">92</span>
+                                <span class="gauge-label">Data Health Score</span>
+                            </div>
+                            <div class="health-breakdown">
+                                <div class="breakdown-item">
+                                    <span class="b-title">Deals Funnel Completeness</span>
+                                    <span class="b-val" id="audit-deals-health">85%</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="b-title">Work Order Execution Health</span>
+                                    <span class="b-val" id="audit-wo-health">96%</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="b-title">Cross-Board Entity Linkage</span>
+                                    <span class="b-val" id="audit-link-health">88%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="caveats-box">
+                            <h4>Active Resilience Caveats & Imputations:</h4>
+                            <ul id="audit-caveats-list" class="caveats-list">
+                                <!-- Injected via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
